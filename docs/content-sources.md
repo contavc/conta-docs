@@ -1,5 +1,35 @@
 # Editorial sources
 
+## Live feature audit: 2026-12-26
+
+Every page was compared with `contavc/conta` (3928f07) and `contavc/conta-backend` main. This
+section supersedes older notes below where they differ.
+
+| Statement | Source |
+| --- | --- |
+| Interest is 13.65% APY since 2026-10-09 (the docs said 6%) | backend `docs/savings-yield.md`; app `savings.pt.ts` |
+| Match has no goals, tiers or cycle cap; rate is 0 to 1% | backend `docs/conta-match.md`; app `lib/savings/match.ts` |
+| Match unlocks 1/30 per day at 18:00 Brasília | app #1391, backend #1288; #1313 records the contract live on Base |
+| Round-ups go to the next R$ 10, all or nothing | app #1384 and `lib/savings/amounts.ts`; backend #1276 |
+| Referral share is 25% of fees; the 25% extra is retired | app `docs/referral-bonus-retirement.md` (production activation) |
+| Vaquinha: two people, 72 h requests, 30 day exit | app #1307 and `shared-reserva.pt.ts` |
+| Receiving PIX needs KYC, with the older-account allowance | backend `docs/pix-in-kyc-rollout.md` |
+| New Brazilian accounts need an approved account in their name | backend #1329, `docs/pix-onramp-nominal-gate.md`; open rollout in #1163 and app #1291 |
+| PIX contacts | app #1336, backend `docs/saved-recipients.md` |
+| Payer name on receipts | app #1333 |
+| PDF statement | app `/account/statement`, linked from the history |
+| Google and email sign-in | app #1314 |
+| App lock and passkey for payments, off by default | app #1284, #1285; backend `docs/passkey-settings.md` |
+| Magic Swap minimums | backend `docs/magic-minimum.md` |
+| BRLA and BRS are both reserve assets | backend `docs/brs-crypto-routing.md`; `BRS_CRYPTO_ENABLED` is `true` in production; app #1308 and #1312 |
+| Night mode, sounds, in-app news | backend `sql/product-updates.sql` |
+
+Not verified: the current split between BRLA and BRS in the reserve. The pages say it varies.
+
+Left out on purpose: surprise coupons at PIX checkout (app #1258: people find out by paying);
+Conta Business (opens in January 2027); the browser extension, agents, events and BRS sends
+(limited accounts); the partner checkout (enabled per partner).
+
 ## Explorer guide — 2026-11-04
 
 The support-shareable `/docs/basescan-e-etherscan` guide is available in both

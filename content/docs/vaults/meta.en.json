@@ -3,6 +3,7 @@
   "defaultOpen": true,
   "pages": [
     "index",
-    "guardar"
+    "guardar",
+    "vaquinha"
   ]
 }
