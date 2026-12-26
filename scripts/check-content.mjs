@@ -8,6 +8,16 @@ const files = readdirSync(ROOT, { recursive: true })
   .filter((file) => file.endsWith(".mdx"));
 const problems = [];
 
+// The section ids fumadocs gives to headings.
+const sections = (file) =>
+  [...readFileSync(ROOT + file, "utf8").matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) =>
+    title
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "")
+      .trim()
+      .replace(/ /g, "-"),
+  );
+
 for (const file of files) {
   const pair = file.endsWith(".en.mdx")
     ? file.replace(/\.en\.mdx$/, ".mdx")
@@ -16,13 +26,17 @@ for (const file of files) {
 
   const text = readFileSync(ROOT + file, "utf8");
   const suffix = file.endsWith(".en.mdx") ? ".en.mdx" : ".mdx";
-  for (const [link, locale, path] of text.matchAll(/\]\((\/en)?\/docs\/?([^)#\s]*)/g)) {
+  for (const [link, locale, path, section] of text.matchAll(
+    /\]\((\/en)?\/docs\/?([^)#\s]*)(?:#([^)\s]*))?/g,
+  )) {
     if (Boolean(locale) !== (suffix === ".en.mdx"))
       problems.push(`${file}: ${link.slice(2)} points to the other language`);
     const page = path.replace(/\/$/, "");
     const targets = page ? [`${page}${suffix}`, `${page}/index${suffix}`] : [`index${suffix}`];
-    if (!targets.some((target) => existsSync(ROOT + target)))
-      problems.push(`${file}: ${link.slice(2)} does not exist`);
+    const target = targets.find((name) => existsSync(ROOT + name));
+    if (!target) problems.push(`${file}: ${link.slice(2)} does not exist`);
+    else if (section && !sections(target).includes(section))
+      problems.push(`${file}: ${link.slice(2)} points to a missing section`);
   }
 }
 

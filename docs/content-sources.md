@@ -21,10 +21,11 @@ section supersedes older notes below where they differ.
 | Google and email sign-in | app #1314 |
 | App lock and passkey for payments, off by default | app #1284, #1285; backend `docs/passkey-settings.md` |
 | Magic Swap minimums | backend `docs/magic-minimum.md` |
-| BRLA and BRS are both reserve assets | backend `docs/brs-crypto-routing.md`; `BRS_CRYPTO_ENABLED` is `true` in production; app #1308 and #1312 |
 | Night mode, sounds, in-app news | backend `sql/product-updates.sql` |
 
-Not verified: the current split between BRLA and BRS in the reserve. The pages say it varies.
+Not verified: which stablecoins back cBRL today, and in what proportion. The production setting
+`BRS_CRYPTO_ENABLED` is `true` (backend `docs/brs-crypto-routing.md`), but nobody read the reserve
+on-chain for this audit, so the pages do not say.
 
 Left out on purpose: surprise coupons at PIX checkout (app #1258: people find out by paying);
 Conta Business (opens in January 2027); the browser extension, agents, events and BRS sends
