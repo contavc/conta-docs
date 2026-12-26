@@ -26,11 +26,37 @@ for (const file of files) {
   }
 }
 
-// Each release is "**Name** · date" in both languages, in the same order.
-const days = (file) =>
-  [...readFileSync(ROOT + file, "utf8").matchAll(/^\*\*.+\*\* · (\d+)/gm)].map((match) => match[1]);
-if (days("novidades.mdx").join() !== days("novidades.en.mdx").join())
-  problems.push("novidades: the Portuguese and English lists do not have the same releases");
+// Each release is "**Name** · day month" under a "## Month year" heading, in the same order in
+// both languages. Names are translated, so releases are matched by date and the pages they link to.
+const MONTHS = {
+  ".mdx": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
+  ".en.mdx": "january february march april may june july august september october november december",
+};
+const releases = (suffix) => {
+  const months = MONTHS[suffix].split(" ");
+  const month = (name) => months.indexOf(name.toLowerCase()) + 1;
+  const found = [];
+  let heading = "";
+  for (const line of readFileSync(`${ROOT}novidades${suffix}`, "utf8").split("\n")) {
+    const section = line.match(/^## (\S+) (?:de )?(\d{4})/);
+    if (section) heading = `${section[2]}-${month(section[1])}`;
+    const release = line.match(/^\*\*.+\*\* · (\d+)º? (?:de )?(\S+)/);
+    if (release) {
+      const date = `${heading}, day ${release[1]}/${month(release[2])}`;
+      if (!heading.endsWith(`-${month(release[2])}`))
+        problems.push(`novidades${suffix}: "${line}" is under the wrong month`);
+      found.push(date);
+    } else if (found.length) {
+      for (const [, path] of line.matchAll(/\]\((?:\/en)?(\/docs[^)#\s]*)/g))
+        found[found.length - 1] += ` ${path}`;
+    }
+  }
+  return found;
+};
+const [pt, en] = [releases(".mdx"), releases(".en.mdx")];
+for (let i = 0; i < Math.max(pt.length, en.length); i++)
+  if (pt[i] !== en[i])
+    problems.push(`novidades: release ${i + 1} differs: ${pt[i] ?? "none"} / ${en[i] ?? "none"}`);
 
 if (problems.length) {
   console.error(problems.join("\n"));
