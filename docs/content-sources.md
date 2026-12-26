@@ -1,5 +1,40 @@
 # Editorial sources
 
+## Merged pull request pass: 2026-12-26
+
+The titles of every pull request merged since 2026-09-28 were read in the app (622), the backend
+(997), the contracts, Grow, partners, extension and landing repositories. The descriptions and
+current code were read for the ones that change something customers see. This section supersedes
+older notes below where they differ.
+
+| Statement | Source |
+| --- | --- |
+| Add a passkey on another device, 5 minute link, 5 passkeys at most | app #606, `account.security.passkeys` |
+| Link an email or Google account; an address another account owns is refused | app #1398, #1441, #1451 |
+| Private key export, 10 second warning, passkey or identity check | app #1376, #1377 |
+| Email and phone confirmation for everyone | app #1225, #1238; both gates are `everyone` in `lib/backend/rust-canary.ts` |
+| Magic Swap networks | app `lib/chains/registry.ts`; #696, #1010, #1287, #1320 |
+| Charge codes and links, payment links in the camera, expired quotes | app #1021, #1210, #1385 |
+| Money links: R$ 1 to R$ 10,000, cancel until claimed | backend `docs/money-links.md`; app `history.link` |
+| Digital dollar sends: USDC on Base and Solana, USDT on Ethereum | app `send-dollars-client.tsx` |
+| Withdrawals after a final refusal; statement for blocked accounts | app #1390, #1393, #1248 |
+| Dollar option on payment links | app #1399, `docs/features/crypto-payment-links.md` |
+| Receipt PDF and PIX transaction ID | app #663, #1232 |
+| Reserve movements in the history, and the breakdown | app #755, #1213; backend #1012 |
+| Warning and 10 second hold before losing Match | app #1383 |
+| Referral earnings credited automatically, per person view, accounts of any age | app #694, `account.referrals`; backend #176, #482 |
+| BRLA and BRS both back cBRL | public `contavc/conta-exit` README; backend `docs/brs-crypto-routing.md` |
+| Conta Business | app #1337, `business.pt.ts`; backend `docs/business-accounts.md`; landing `content/pt/empresas.ts` |
+
+Conta Business is documented before it opens at the product owner's request (2026-12-26). The page
+matches the landing page. Batch payments, card acceptance and payments delegated to a team are off
+for launch and are not mentioned. Teams and approvals are not promised by the landing page, so they
+are not mentioned either.
+
+Not verified, so not stated: whether emails about added or removed passkeys (backend #1131) and
+daily Match notifications (backend #1313) are switched on in production, and how much of the
+reserve is BRLA or BRS.
+
 ## Live feature audit: 2026-12-26
 
 Every page was compared with `contavc/conta` (3928f07) and `contavc/conta-backend` main. This
@@ -23,12 +58,7 @@ section supersedes older notes below where they differ.
 | Magic Swap minimums | backend `docs/magic-minimum.md` |
 | Night mode, sounds, in-app news | backend `sql/product-updates.sql` |
 
-Not verified: which stablecoins back cBRL today, and in what proportion. The production setting
-`BRS_CRYPTO_ENABLED` is `true` (backend `docs/brs-crypto-routing.md`), but nobody read the reserve
-on-chain for this audit, so the pages do not say.
-
-Left out on purpose: surprise coupons at PIX checkout (app #1258: people find out by paying);
-Conta Business (opens in January 2027); the browser extension, agents, events and BRS sends
+Left out on purpose: surprise coupons at PIX checkout (app #1258: people find out by paying); the browser extension, agents, events and BRS sends
 (limited accounts); the partner checkout (enabled per partner).
 
 ## Explorer guide — 2026-11-04

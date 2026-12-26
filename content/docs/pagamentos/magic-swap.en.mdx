@@ -34,6 +34,22 @@ Liquidity means there are enough assets available to complete an exchange.
 Prices can move during execution, so a quote is not a promise of a fixed
 final amount, especially for assets with changing market prices.
 
+## Supported networks
+
+Magic Swap looks for assets on these networks:
+
+- **Solana**
+- **Base** and **Ethereum**
+- Arbitrum, Optimism, Polygon, BNB Chain and Avalanche
+- Unichain, Gnosis, Abstract, HyperEVM and Robinhood Chain
+- Plasma, World Chain, Arc and Monad
+
+On **Arc**, only USDC is converted, and the network cost comes out of the amount
+itself: the app sets aside US$0.05 for it.
+
+Conta shows two addresses: one for Solana and one for all the other networks.
+Sending to the wrong one can mean losing the money.
+
 ## Why some assets cannot be converted
 
 An asset needs a supported network and an available conversion path.
