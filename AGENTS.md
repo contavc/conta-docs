@@ -13,7 +13,7 @@ person or agent who ships it updates these docs as part of the same work, withou
 - **Only what is live for everyone.** A canary, a cohort, a dark merge or an announced date does
   not go in. The one exception is `/docs/business` (user direction 2026-12-26): it describes
   Conta Business before it opens and must say so at the top. Never describe there anything that is
-  switched off for launch. Rewrite the page when Business opens.
+  switched off for launch. The home page may link to it, without dates or eligibility. Rewrite the page when Business opens.
 - **Checked against the code.** Rates, limits, fees, deadlines and eligibility come from the
   current code of the app and the backend, never from memory or from an older doc. Record the
   source in `docs/content-sources.md`.
