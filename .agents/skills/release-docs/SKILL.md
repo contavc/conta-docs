@@ -6,7 +6,8 @@ description: Use when a Conta feature goes live for everyone, or a live one chan
 # Release docs
 
 1. **Confirm it is live for everyone.** Read the switch, roster or flag in the code. If it is not
-   live for everyone, stop: the pull request says `Docs: later, <what turns it on>`.
+   live for everyone, stop: the pull request says `Docs: later, <what turns it on>`. The exception is
+   `/docs/business`, which describes Conta Business before it opens (see `AGENTS.md`).
 2. **Find every page it touches.** `grep -rn "<old number, name or rule>" content/docs`. A change
    often makes a sentence on another page false.
 3. **Edit the page that already covers the topic.** Add a page only when the feature is a topic of
