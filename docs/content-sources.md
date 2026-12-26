@@ -23,7 +23,6 @@ older notes below where they differ.
 | Reserve movements in the history, and the breakdown | app #755, #1213; backend #1012 |
 | Warning and 10 second hold before losing Match | app #1383 |
 | Referral earnings credited automatically, per person view, accounts of any age | app #694, `account.referrals`; backend #176, #482 |
-| BRLA and BRS both back cBRL | public `contavc/conta-exit` README; backend `docs/brs-crypto-routing.md` |
 | Conta Business | app #1337, `business.pt.ts`; backend `docs/business-accounts.md`; landing `content/pt/empresas.ts` |
 
 Conta Business is documented before it opens at the product owner's request (2026-12-26). The page
@@ -32,8 +31,11 @@ for launch and are not mentioned. Teams and approvals are not promised by the la
 are not mentioned either.
 
 Not verified, so not stated: whether emails about added or removed passkeys (backend #1131) and
-daily Match notifications (backend #1313) are switched on in production, and how much of the
-reserve is BRLA or BRS.
+daily Match notifications (backend #1313) are switched on in production, and which stablecoins
+back cBRL today, or in what proportion. The public `contavc/conta-exit` README says the contract
+holds both BRLA and BRS, and the contracts repository records BRS as an accepted reserve, but
+nobody read the reserve on-chain for these docs. State it only after reading the contract's
+reserve for each token, and record the block number here.
 
 ## Live feature audit: 2026-12-26
 
