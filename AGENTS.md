@@ -1,0 +1,24 @@
+# conta-docs
+
+Public documentation of Conta, at `docs.conta.vc`. `README.md` has the stack, the structure and
+the editorial line. This repository uses **pnpm**.
+
+## Releases update these docs (user direction 2026-12-26)
+
+When a feature goes live for everyone, or a live one changes in a way customers would notice, the
+person or agent who ships it updates these docs as part of the same work, without being asked.
+`contavc/conta` and `contavc/conta-backend` ask for a `Docs:` line on their pull requests. Follow
+`.agents/skills/release-docs/SKILL.md`.
+
+- **Only what is live for everyone.** A canary, a cohort, a dark merge or an announced date does
+  not go in. Conta Business stays out until it opens.
+- **Checked against the code.** Rates, limits, fees, deadlines and eligibility come from the
+  current code of the app and the backend, never from memory or from an older doc. Record the
+  source in `docs/content-sources.md`.
+- **Correct what the change makes false.** Search every page for the old behavior. A wrong number
+  about money is worse than a missing page.
+- **Portuguese and English together**, each written natively. `pnpm check` refuses a page or a
+  release that exists in one language only. `pnpm build` runs it.
+- **Some features are not announced on purpose**, such as the surprise coupons at Pix checkout. If
+  the feature's pull request says so, leave it out.
+- No customer data, wallet addresses, secrets, internal routes or operational details.

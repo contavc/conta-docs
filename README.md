@@ -55,6 +55,7 @@ Abra `http://localhost:3000` — a raiz redireciona para `/docs`.
 | `pnpm build`     | build de produção                  |
 | `pnpm start`     | serve o build                      |
 | `pnpm typecheck` | `tsc --noEmit`                     |
+| `pnpm check`     | confere traduções, links e novidades |
 
 ## Idiomas
 
@@ -73,7 +74,13 @@ O mesmo vale para a navegação: `meta.json` e `meta.en.json`.
 
 <!-- prettier-ignore -->
 > Ao adicionar uma página, escreva as duas versões. Uma página sem tradução
-> some da navegação naquele idioma.
+> some da navegação naquele idioma. `pnpm check` confere isso antes de cada build.
+
+## Lançamentos
+
+Toda função que chega para todos os clientes atualiza estes docs como parte do
+mesmo trabalho: a página do tema e a lista em `novidades`. As regras estão em
+[AGENTS.md](AGENTS.md).
 
 ## Estrutura
 
