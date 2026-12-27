@@ -1,5 +1,15 @@
 # Editorial sources
 
+## Pending PIX payments, 2026-12-27
+
+[Conta PR #1471](https://github.com/contavc/conta/pull/1471) shipped in production
+by commit `5aeb56d44`. Verified both payment screens in `pay-qr-client.tsx` and
+`send-pix-client.tsx`, the slow state in `lib/processing/use-loader-phase.ts`,
+the action in `components/processing/tx-loader.tsx`, and both labels in
+`lib/i18n/messages/{pt,en}.ts`. The five-minute limit in
+`lib/rails/payment-status-poll.ts` applies to pending status checks.
+Manual checks and focus still work. QR refunds have a separate window.
+
 ## Merged pull request pass: 2026-12-26
 
 The titles of every pull request merged since 2026-09-28 were read in the app (622), the backend
