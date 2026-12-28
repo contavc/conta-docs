@@ -1,5 +1,16 @@
 # Editorial sources
 
+## PIX QR payments, 2026-12-28
+
+[Conta #1421](https://github.com/contavc/conta/pull/1421) reached production at
+`8b8cae1f5` after [backend #1318](https://github.com/contavc/conta-backend/pull/1318)
+at `949265f9c`. Checked `lib/rails/{limits,qr-intent}.ts` against
+`rust/crates/family-pix-intents/src/{intent,zod}.rs` for the inclusive
+10 to 1,000,000 cent range. Verified the paid state and recovery in
+`app/(app)/pay/qr/[code]/pay-qr-client.tsx`, `lib/nav/paid-qr-url.ts` and
+`components/shared/paid-qr-entry.tsx`. This guidance covers external PIX QR
+payments. It does not set limits on transfers between Conta accounts.
+
 ## Crypto quotes, 2026-12-28
 
 [Conta #1424](https://github.com/contavc/conta/pull/1424) reached production at
