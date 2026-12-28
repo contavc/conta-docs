@@ -1,5 +1,16 @@
 # Editorial sources
 
+## Recovery messages, 2026-12-28
+
+[Conta #1506](https://github.com/contavc/conta/pull/1506) reached production at
+`df085ef95`. Checked `app/r/[token]/claim-link-client.tsx` and the global error
+labels, `app/(app)/send/send-pix-client.tsx` and `lib/recipients.ts`. The quote
+lifetime is 180,000 ms from issuance in backend `src/payouts/quote.ts` and
+`rust/crates/family-payouts-status-read/src/snapshot.rs`. Checked Google
+recovery in `components/onboarding/auth-methods.tsx`, security settings in
+`lib/query/security-settings.ts`, the rollout in `lib/privy/passkey-security.ts`
+and both languages in `lib/i18n/messages/{pt,en}.ts`.
+
 ## Pending PIX payments, 2026-12-27
 
 [Conta PR #1471](https://github.com/contavc/conta/pull/1471) shipped in production
