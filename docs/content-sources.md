@@ -1,5 +1,33 @@
 # Editorial sources
 
+## PIX QR payments, 2026-12-28
+
+[Conta #1421](https://github.com/contavc/conta/pull/1421) reached production at
+`8b8cae1f5` after [backend #1318](https://github.com/contavc/conta-backend/pull/1318)
+at `949265f9c`. Checked `lib/rails/{limits,qr-intent}.ts` against
+`rust/crates/family-pix-intents/src/{intent,zod}.rs` for the inclusive
+10 to 1,000,000 cent range. Verified the paid state and recovery in
+`app/(app)/pay/qr/[code]/pay-qr-client.tsx`, `lib/nav/paid-qr-url.ts` and
+`components/shared/paid-qr-entry.tsx`. This guidance covers external PIX QR
+payments. It does not set limits on transfers between Conta accounts.
+
+## Crypto quotes, 2026-12-28
+
+[Conta #1424](https://github.com/contavc/conta/pull/1424) reached production at
+`e5896faf3` after [backend #1321](https://github.com/contavc/conta-backend/pull/1321).
+Checked `send-usdc-sol-client.tsx`, `send-usdt-eth-client.tsx` and
+`lib/evm/crosschain/relay-preview.ts`. Only a rate-limited preview schedules
+a new price request. The final quote and transfer remain separate.
+
+## Account verification, 2026-12-28
+
+[Conta #1507](https://github.com/contavc/conta/pull/1507) reached production at
+`c8680d130`. Verified the rollout in `lib/backend/rust-canary.ts`, the countdown
+in `components/phone/phone-verification.tsx`, the email refusal in
+`lib/privy/sign-in-failure.ts`, the selfie states in
+`app/(app)/account/verification/{screens-flow.tsx,use-verification.ts}` and
+the button labels in `lib/i18n/messages/{pt,en}.ts`.
+
 ## Recovery messages, 2026-12-28
 
 [Conta #1506](https://github.com/contavc/conta/pull/1506) reached production at

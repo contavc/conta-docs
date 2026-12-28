@@ -29,6 +29,14 @@ Para pagar uma cobrança PIX, aponte a câmera para o QR Code ou cole o código
 **Pix Copia e Cola**. Um link de cobrança PIX colado também funciona. Quando a
 cobrança tem valor definido, o app mostra esse valor e não deixa mudar.
 
+Para pagar um QR Code PIX de outra instituição, o valor deve ficar entre
+**R$ 0,10 e R$ 10.000**. Se o código vencer antes do pagamento, peça um
+novo a quem emitiu a cobrança.
+
+Depois que a Conta confirma o pagamento, recarregar a página abre a tela
+inicial. Se o PIX ainda estiver pendente, [consulte o andamento](#acompanhar-o-resultado)
+e não pague de novo.
+
 A câmera também lê o link de pagamento de outra pessoa na Conta e abre o envio
 com o destinatário preenchido.
 
@@ -63,7 +71,16 @@ saldo.
 
 ## Enviar cripto a outra carteira
 
-Você também pode enviar dólares digitais para um endereço externo: **USDC na Base**, **USDC na Solana** ou **USDT na Ethereum**. Nesse caso, confira **ativo, rede, endereço, valor e cotação** antes de autorizar. O saldo em cBRL pode precisar ser convertido para o ativo enviado; o valor final e as taxas aparecem na confirmação. Um endereço ou uma rede incorretos podem tornar a recuperação impossível.
+Você pode enviar **USDC na Base**, **USDC na Solana** ou **USDT na Ethereum** para
+outra carteira. Confira o ativo, a rede, o endereço, o valor e a cotação. Um erro
+na rede ou no endereço pode impedir a recuperação do dinheiro.
+
+Ao enviar USDC na Solana ou USDT na Ethereum, se houver muitas consultas ao
+mesmo tempo, a Conta espera um pouco e busca a cotação de novo. Você pode
+manter o valor digitado. A consulta não envia dinheiro.
+
+Se for preciso converter seu saldo em BRL, confira o valor final e as taxas
+na tela de confirmação antes de autorizar.
 
 Para receber cripto, use o endereço e a rede apresentados na Conta para o ativo escolhido. Uma entrada de cripto compatível pode passar pelo Magic Swap antes de aparecer como saldo em reais; nem todo token recebido tem conversão disponível.
 
