@@ -1,5 +1,13 @@
 # Editorial sources
 
+## Crypto quotes, 2026-12-28
+
+[Conta #1424](https://github.com/contavc/conta/pull/1424) reached production at
+`e5896faf3` after [backend #1321](https://github.com/contavc/conta-backend/pull/1321).
+Checked `send-usdc-sol-client.tsx`, `send-usdt-eth-client.tsx` and
+`lib/evm/crosschain/relay-preview.ts`. Only a rate-limited preview schedules
+a new price request. The final quote and transfer remain separate.
+
 ## Account verification, 2026-12-28
 
 [Conta #1507](https://github.com/contavc/conta/pull/1507) reached production at

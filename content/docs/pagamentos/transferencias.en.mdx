@@ -61,7 +61,16 @@ it, and you can cancel as long as nobody has: it goes back to your balance.
 
 ## Sending crypto to another wallet
 
-You can also send digital dollars to an external address: **USDC on Base**, **USDC on Solana** or **USDT on Ethereum**. Check the **asset, network, address, amount and quote** before authorising. Your cBRL balance may need to be converted to the asset being sent; the confirmation shows the final value and fees. A wrong address or network may make recovery impossible.
+You can send **USDC on Base**, **USDC on Solana** or **USDT on Ethereum** to
+another wallet. Check the asset, network, address, amount and quote. Choosing
+the wrong network or address can make the funds impossible to recover.
+
+When you send USDC on Solana or USDT on Ethereum, a busy quote service can
+delay the price. Conta waits briefly and requests a new quote. You can leave
+the amount in place. Requesting a quote doesn't send money.
+
+If your BRL balance needs to be converted, check the final amount and fees on
+the confirmation screen before you authorise the transfer.
 
 To receive crypto, use the address and network Conta shows for your chosen asset. A supported incoming asset may go through Magic Swap before it appears as a real-denominated balance; not every received token has an available conversion.
 
