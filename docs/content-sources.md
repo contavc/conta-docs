@@ -1,5 +1,14 @@
 # Editorial sources
 
+## Account verification, 2026-12-28
+
+[Conta #1507](https://github.com/contavc/conta/pull/1507) reached production at
+`c8680d130`. Verified the rollout in `lib/backend/rust-canary.ts`, the countdown
+in `components/phone/phone-verification.tsx`, the email refusal in
+`lib/privy/sign-in-failure.ts`, the selfie states in
+`app/(app)/account/verification/{screens-flow.tsx,use-verification.ts}` and
+the button labels in `lib/i18n/messages/{pt,en}.ts`.
+
 ## Recovery messages, 2026-12-28
 
 [Conta #1506](https://github.com/contavc/conta/pull/1506) reached production at
