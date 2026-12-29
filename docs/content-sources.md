@@ -1,5 +1,9 @@
 # Editorial sources
 
+## Grow, 2026-12-29
+
+Rules from [backend #1418](https://github.com/contavc/conta-backend/pull/1418) and [Grow #27](https://github.com/contavc/conta-grow/pull/27). Checked `sql/grow-flywheel.sql` (four steps, `sent_at` from any payment out, own money excluded, tiers 3/6/15/30/42, `point_brl_cents` 500, `level2_percent` 10, `review_days` 7, `window_days` 14, `return_after_days` 7) and `rust/crates/family-referrals/src/grow/flywheel.rs` (the highest tier reached sets the points for every person in the cycle). Payouts to the balance after a claim: `docs/grow-payouts.md` and `sql/grow-payouts.sql`. Goes live with `grow_flywheel_settings.enabled` and `starts_at`. The fee share shown in Grow is left out until its rate matches the referral program.
+
 ## PIX QR payments, 2026-12-28
 
 [Conta #1421](https://github.com/contavc/conta/pull/1421) reached production at
