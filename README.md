@@ -5,9 +5,8 @@ Documentação pública da [Conta](https://conta.vc) — publicada em
 
 O conteúdo apresenta a Conta ao público externo, incluindo possíveis usuários
 e investidores. Explica autocustódia, o lastro do cBRL, segurança e a conexão
-com PIX e cripto em linguagem simples. Os repositórios `contavc/conta`,
-`contavc/conta-backend`, `contavc/conta-contracts` e `contavc/conta-magic-router`
-são fontes para conferir o comportamento do produto. A documentação é
+com PIX e cripto em linguagem simples. O comportamento do produto é conferido
+no código da Conta, que é privado. A documentação é
 organizada como uma leitura guiada: carteira e autocustódia, saldo e cBRL,
 BRLA/BRS, Reserva (vaults), Magic Swap e transferências.
 A mensagem central é mais propriedade e controle sobre o dinheiro
@@ -24,12 +23,13 @@ experiência de saldo ao integrar alternativas compatíveis. Ele representa
 stablecoins de real, como BRLA e BRS; não deve ser apresentado
 como uma stablecoin regulada pelo governo. A comparação de segurança deve
 explicar as diferenças de controle e transparência, considerando também as
-regras dos tokens e a dependência dos emissores. As fontes e os limites das
-afirmações estão em [docs/content-sources.md](docs/content-sources.md).
+regras dos tokens e a dependência dos emissores. As referências públicas e os
+limites das afirmações estão em [docs/content-sources.md](docs/content-sources.md).
 
 Site estático de docs construído com **Fumadocs** sobre **Next.js 16**. É um
 repositório independente do app: nada aqui depende do código privado da Conta,
-e nada aqui contém segredo, credencial ou detalhe operacional interno.
+e nada aqui contém segredo, credencial, nome interno ou detalhe operacional. O
+repositório é público, incluindo commits e pull requests.
 
 ## Stack
 
