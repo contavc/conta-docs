@@ -82,6 +82,9 @@ Toda função que chega para todos os clientes atualiza estes docs como parte do
 mesmo trabalho: a página do tema e a lista em `novidades`. As regras estão em
 [AGENTS.md](AGENTS.md).
 
+Mudanças de infraestrutura ficam fora de Novidades. Se alguma orientação
+ficar desatualizada, corrija a página em português e inglês.
+
 ## Estrutura
 
 ```

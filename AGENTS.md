@@ -19,6 +19,9 @@ The app and backend repositories ask for a `Docs:` line on their pull requests. 
   you checked in the backend repository's private source notes, never here.
 - **Correct what the change makes false.** Search every page for the old behavior. A wrong number
   about money is worse than a missing page.
+- **Keep infrastructure out of Novidades.** If a technical change makes customer instructions
+  inaccurate, correct the affected pages in both languages without a release note. Otherwise
+  leave the docs unchanged. Cover any separate customer feature on its own merits.
 - **Portuguese and English together**, each written natively. `pnpm check` refuses a page or a
   release that exists in one language only. `pnpm build` runs it.
 - **Some features are not announced on purpose.** If the feature's pull request says so, leave it
