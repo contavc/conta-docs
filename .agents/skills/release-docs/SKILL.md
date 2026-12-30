@@ -5,6 +5,10 @@ description: Use when a Conta feature goes live for everyone, or a live one chan
 
 # Release docs
 
+Infrastructure changes do not get a Novidades entry. If the instructions remain accurate,
+no edit is needed. Otherwise correct the affected pages in both languages, skip step 4
+and keep the explanation focused on what customers need to do.
+
 1. **Confirm it is live for everyone.** Read the switch, roster or flag in the code. If it is not
    live for everyone, stop: the pull request says `Docs: later, <what turns it on>`. The exception is
    `/docs/business`, which describes Conta Business before it opens (see `AGENTS.md`).
