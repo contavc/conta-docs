@@ -80,6 +80,30 @@ the amount in place. Requesting a quote doesn't send money.
 If your BRL balance needs to be converted, check the final amount and fees on
 the confirmation screen before you authorise the transfer.
 
+With **US$** selected, the amount you type is roughly what the recipient gets.
+The fee is added to the BRL debit.
+
+### Private sends
+
+When you send **USDC on Base** or **on Solana** for more than **US$100**, you can turn
+on **Private send with Cloak**. The payment arrives without a direct link to your
+wallet.
+
+- **Fee:** 4% in total. That is the standard 2.5% plus 1.5% for privacy, and it
+  already includes the Cloak and bridge costs.
+- **Amount received:** the confirmation shows an estimate and the maximum slippage,
+  which is how far the amount can move. If the quote goes past that limit during the
+  transfer, it pauses. You can continue later without another BRL debit.
+- **Time:** it can take a few minutes. Keep the app open until it is confirmed. If you
+  close it, go back to **Send dollars** on the same device to continue. Don't clear
+  your browser data before it finishes.
+- **What stays visible:** the amount and time are public on the network. Conta and
+  Cloak check the transfer, and the destination address follows the same security
+  rules as other sends.
+
+The option only appears when the amount can be converted right away. Otherwise the
+standard send is still available.
+
 To receive crypto, use the address and network Conta shows for your chosen asset. A supported incoming asset may go through Magic Swap before it appears as a real-denominated balance; not every received token has an available conversion.
 
 ## Choosing a method
